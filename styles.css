@@ -1,0 +1,45 @@
+:root{--bg:#fbf3e4;--fg:#2e1d14;--card:#fffaf2;--primary:#cc4a24;--secondary:#efe5d3;--muted:#f1e9db;--mutedfg:#6b5949;--accent:#f1cb6b;--success:#2e8a5a;--danger:#c8322c;--border:#e0d3bd;--input:#d4c4aa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+header{border-bottom:2px solid var(--fg)}header .wrap{padding-top:2.5rem;padding-bottom:2.5rem}
+.eyebrow{margin:0;font:500 .75rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.3em;color:var(--primary)}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(3rem,8vw,4.5rem);line-height:1;margin-top:.5rem}
+h2{font-size:1.5rem}h3{font-size:1.5rem;line-height:1.15}
+.lede{max-width:36rem;color:var(--mutedfg);margin:1rem 0 0}
+.layout{display:grid;gap:2.5rem;padding-top:2.5rem;padding-bottom:2.5rem}
+@media(min-width:1024px){.layout{grid-template-columns:340px minmax(0,1fr)}aside{position:sticky;top:1.5rem;align-self:start}}
+aside section{margin-bottom:2rem}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.link{background:none;border:0;font-size:.75rem;color:var(--mutedfg);text-decoration:underline;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chip{min-width:3rem;padding:.375rem .75rem;border:2px solid var(--border);border-radius:.375rem;background:var(--card);font:600 .875rem "JetBrains Mono",monospace;cursor:pointer}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed=true]{background:var(--primary);color:var(--card);border-color:var(--fg)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.75rem}
+.seg button{padding:.5rem 0;border:2px solid var(--border);border-radius:.375rem;background:var(--card);font-weight:600;font-size:.875rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.controls{display:grid;gap:.75rem}
+.controls input:not([type]),.controls select{height:2.5rem;border:1px solid var(--input);border-radius:.375rem;background:var(--card);padding:0 .75rem;font-size:.875rem}
+:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.check{display:flex;align-items:center;gap:.5rem;font-size:.875rem}.check input{width:1rem;height:1rem;accent-color:var(--primary)}
+.count{margin:0 0 1rem;font:500 .875rem "JetBrains Mono",monospace;color:var(--mutedfg)}
+.empty{border:2px dashed var(--border);border-radius:.5rem;padding:2.5rem;text-align:center;color:var(--mutedfg)}
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--fg);border-radius:.5rem;padding:1.25rem;box-shadow:4px 4px 0 var(--fg)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem;align-items:start}
+.artist{margin:0;font-size:.875rem;color:var(--mutedfg)}
+.badge{border-radius:999px;padding:.25rem .625rem;font-size:.75rem;font-weight:700;white-space:nowrap;background:var(--accent)}
+.badge.ready{background:var(--success);color:var(--card)}.badge.none{background:var(--muted);color:var(--mutedfg)}
+.cs{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:1rem}
+.c{border-radius:.25rem;padding:.125rem .5rem;font:600 .875rem "JetBrains Mono",monospace;background:var(--secondary)}
+.c.new{background:none;border:2px dashed var(--primary);color:var(--primary)}
+.roman{margin:.5rem 0 0;font:500 .75rem "JetBrains Mono",monospace;color:var(--mutedfg)}
+.pills{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.75rem;font-size:.75rem}
+.pill{border:1px solid var(--border);border-radius:999px;padding:.125rem .5rem}
+.pill.tag{border:0;background:var(--muted);color:var(--mutedfg)}.pill.x{border:0;background:var(--danger);color:#fff}
+.notes{margin:.75rem 0 0;font-size:.875rem;color:var(--mutedfg)}
+.tabs{margin-top:auto;padding-top:1rem;font-size:.875rem;font-weight:600;color:var(--primary)}

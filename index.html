@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Finder — Songs you can play with the chords you know</title>
+<meta name="description" content="Search simple 2, 3 and 4 chord songs by the chords a student already knows, genre and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">Songbook · <span id="total"></span> songs</p>
+  <h1>Chord Finder</h1>
+  <p class="lede">Tap the chords your student knows. We'll show the songs they can play now — and the ones that are just a chord or two away.</p>
+</div></header>
+<div class="wrap layout">
+  <aside>
+    <section>
+      <div class="row"><h2>Chords known</h2><button id="clear" class="link">Clear</button></div>
+      <div id="chords" class="chips"></div>
+    </section>
+    <section>
+      <h2>New chords to learn</h2>
+      <div id="maxnew" class="seg"></div>
+    </section>
+    <section class="controls">
+      <input id="q" placeholder="Search song or artist" aria-label="Search song or artist">
+      <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+      <select id="size" aria-label="Song size">
+        <option value="99">Any number of chords</option><option value="2">2 chords or fewer</option>
+        <option value="3">3 chords or fewer</option><option value="4">4 chords or fewer</option>
+      </select>
+      <select id="tag" aria-label="Feature"><option value="">Any feature</option></select>
+      <label class="check"><input type="checkbox" id="explicit"> Hide explicit songs</label>
+    </section>
+  </aside>
+  <section aria-label="Results">
+    <p id="count" class="count"></p>
+    <div id="empty" class="empty" hidden>No songs match. Try allowing more new chords.</div>
+    <ul id="results" class="grid"></ul>
+  </section>
+</div>
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
