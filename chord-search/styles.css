@@ -1,4 +1,4 @@
-:root{--bg:#fbf3e4;--fg:#2e1d14;--card:#fffaf2;--primary:#cc4a24;--secondary:#efe5d3;--muted:#f1e9db;--mutedfg:#6b5949;--accent:#f1cb6b;--success:#2e8a5a;--danger:#c8322c;--border:#e0d3bd;--input:#d4c4aa}
+:root{--bg:#ffffff;--fg:#2e1d14;--card:#ffffff;--primary:#5b9eb4;--secondary:#acd1dd;--muted:#f1e9db;--mutedfg:#6b5949;--accent:#f1cb6b;--success:#2e8a5a;--danger:#c8322c;--border:#e0d3bd;--input:#d4c4aa}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
@@ -34,7 +34,9 @@ aside section{margin-bottom:2rem}
 .artist{margin:0;font-size:.875rem;color:var(--mutedfg)}
 .badge{border-radius:999px;padding:.25rem .625rem;font-size:.75rem;font-weight:700;white-space:nowrap;background:var(--accent)}
 .badge.ready{background:var(--success);color:var(--card)}.badge.none{background:var(--muted);color:var(--mutedfg)}
-.cs{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:1rem}
+.chord-row{display:flex;align-items:center;gap:.75rem;margin-top:1rem}
+.chord-label{flex:0 0 4.5rem;font-size:.75rem;font-weight:600;color:var(--mutedfg)}
+.cs{display:flex;flex-wrap:wrap;gap:.375rem}
 .c{border-radius:.25rem;padding:.125rem .5rem;font:600 .875rem "JetBrains Mono",monospace;background:var(--secondary)}
 .c.new{background:none;border:2px dashed var(--primary);color:var(--primary)}
 .roman{margin:.5rem 0 0;font:500 .75rem "JetBrains Mono",monospace;color:var(--mutedfg)}

@@ -13,7 +13,7 @@
   function search() {
     const q = state.query.trim().toLowerCase();
     return songs
-      .map((song) => ({ song, toLearn: song.allChords.filter((c) => !state.known.includes(c)) }))
+      .map((song) => ({ song, toLearn: song.chords.filter((c) => !state.known.includes(c)) }))
       .filter(({ song, toLearn }) =>
         (state.maxNew >= 99 || song.allChords.length > 0) &&
         toLearn.length <= state.maxNew &&
@@ -30,18 +30,25 @@
     const badge = none ? '<span class="badge none">Chords not listed</span>'
       : toLearn.length === 0 ? '<span class="badge ready">Ready to play</span>'
       : `<span class="badge">Learn ${toLearn.length}</span>`;
-    const chords = song.allChords.map((c) => `<span class="c${toLearn.includes(c) ? " new" : ""}">${esc(c)}</span>`).join("");
+    const chordRow = (label, list) => list.length
+      ? `<div class="chord-row"><span class="chord-label">${label}</span><div class="cs">${list.map((c) => `<span class="c${toLearn.includes(c) ? " new" : ""}">${esc(c)}</span>`).join("")}</div></div>`
+      : "";
     const pills = song.genres.slice(0, 3).map((g) => `<span class="pill">${esc(g)}</span>`).join("") +
       song.tags.map((t) => `<span class="pill tag">${esc(t)}</span>`).join("") +
       (song.explicit ? '<span class="pill x">Explicit</span>' : "");
     return `<li class="card">
       <div class="top"><div style="min-width:0"><h3>${esc(song.title)}</h3><p class="artist">${esc(song.artist)}</p></div>${badge}</div>
-      ${chords ? `<div class="cs">${chords}</div>` : ""}
+      ${chordRow("Main chords", song.chords)}
+      ${chordRow("Second section", song.chords2)}
       ${song.roman ? `<p class="roman">${esc(song.roman)}${song.roman2 ? " · " + esc(song.roman2) : ""}</p>` : ""}
       ${pills ? `<div class="pills">${pills}</div>` : ""}
-      ${song.notes ? `<p class="notes">${esc(song.notes)}</p>` : ""}
-      ${song.link ? `<a class="tabs" href="${esc(song.link)}" target="_blank" rel="noreferrer">Find tabs →</a>` : ""}
+      ${tabsLink(song)}
     </li>`;
+  }
+
+  function tabsLink(song) {
+    const url = song.link || `https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(`${song.artist} ${song.title}`)}`;
+    return `<a class="tabs" href="${esc(url)}" target="_blank" rel="noreferrer">Find tabs →</a>`;
   }
 
   function render() {
